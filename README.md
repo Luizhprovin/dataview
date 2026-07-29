@@ -1,119 +1,133 @@
-# MiniProjeto DataView
+# DataView — Análise Exploratória de Vendas
 
-## Sobre o projeto
+Pipeline reproduzível em Python para gerar, limpar e analisar dados sintéticos de vendas de varejo. O projeto transforma uma base propositalmente imperfeita em métricas de negócio, segmentação de clientes e visualizações prontas para análise.
 
-O DataView e um mini-projeto de analise exploratoria de dados de vendas desenvolvido em Python. O fluxo gera um dataset sintetico com problemas intencionais, limpa e transforma os dados, trata outliers, calcula metricas, segmenta clientes e exporta resultados em CSV, JSON e PNG.
+> **Resultado em uma frase:** o pipeline processou os dados de ponta a ponta e identificou R$ 1,31 milhão em receita, forte assimetria no valor das vendas e dezembro como o mês de maior faturamento.
 
-## Objetivo
+## Principais resultados
 
-Simular o trabalho de um analista de dados junior em uma empresa de varejo, respondendo perguntas como:
+- **Receita total:** R$ 1.312.726,49.
+- **Média por venda:** R$ 7.252,63; **mediana:** R$ 4.503,40, indicando concentração de vendas menores e influência de tickets altos.
+- **Maior receita mensal:** dezembro, com R$ 182.903,03.
+- **Menor receita mensal:** abril, com R$ 25.467,79.
+- **Concentração das cinco maiores vendas:** 10,46% da receita.
+- **Segmentação:** 28 clientes Ouro, 3 Prata e 3 Bronze, segundo as regras definidas no projeto.
 
-- Como as vendas se comportam ao longo dos meses e trimestres;
-- Quais produtos e categorias geram mais receita;
-- Quais regioes tem melhor desempenho;
-- Quais clientes sao mais valiosos por nivel de gasto.
+> Os dados são sintéticos. Os resultados demonstram o processo analítico e não representam uma empresa real.
 
-## Arquivos principais
+## Visualizações
 
-- `notebooks/dataview.ipynb`: notebook principal para abrir e executar no VS Code.
-- `notebooks/dataview.py`: versao em celulas do VS Code, util para execucao direta.
-- `data/raw/vendas.csv`: dataset bruto sintetico.
-- `data/processed/v1_com_outliers/vendas_v1.csv`: dados limpos com outliers mantidos.
-- `data/processed/v2_outliers_tratado/vendas_v2.csv`: dados com outliers tratados.
-- `data/final/vendas_final.csv`: dataset final enriquecido.
-- `outputs/metricas_por_mes.csv`: metricas mensais.
-- `outputs/segmentacao_clientes.csv`: segmentacao Bronze, Prata e Ouro.
-- `outputs/estatisticas_gerais.json`: estatisticas calculadas com NumPy.
-- `outputs/graficos/`: graficos exportados em PNG, incluindo o pairplot.
-- `outputs/pipeline.log`: log simples de monitoramento do pipeline.
+### Receita ao longo do ano
 
-## Como executar no VS Code
+![Receita total por mês](outputs/graficos/receita_por_mes.png)
 
-1. Abra a pasta `dataview` no VS Code.
-2. Instale as dependencias, se necessario:
+### Produtos com maior receita
+
+![Top 5 produtos por receita](outputs/graficos/top_produtos.png)
+
+### Segmentação dos clientes
+
+![Clientes por segmento](outputs/graficos/clientes_por_segmento.png)
+
+Os demais gráficos, incluindo distribuição regional e pairplot, estão em [`outputs/graficos`](outputs/graficos).
+
+## Perguntas de negócio
+
+O projeto foi estruturado para responder:
+
+- Como a receita se comporta ao longo dos meses e trimestres?
+- Quais produtos, categorias e regiões apresentam melhor desempenho?
+- Como a distribuição muda depois do tratamento de valores extremos?
+- Quais clientes concentram maior valor e como podem ser segmentados?
+
+## Pipeline
+
+1. Geração determinística de 220 registros sintéticos, com `seed=42`.
+2. Inclusão controlada de datas inválidas, valores ausentes, espaços e outliers.
+3. Limpeza de strings, conversão de datas e remoção de registros inválidos.
+4. Detecção e tratamento de outliers pelo intervalo interquartil (IQR).
+5. Engenharia de atributos de receita, mês, trimestre, ano e faixa de valor.
+6. Agregações por período, produto, categoria e região.
+7. Segmentação de clientes em Bronze, Prata e Ouro.
+8. Exportação de resultados em CSV, JSON, PNG e log de execução.
+
+## Tecnologias
+
+- Python 3
+- pandas e NumPy
+- Matplotlib e Seaborn
+- Jupyter Notebook
+- logging e pathlib da biblioteca padrão
+
+## Como executar
 
 ```bash
+git clone https://github.com/Luizhprovin/dataview.git
+cd dataview
+
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install --upgrade pip
 python3 -m pip install -r requirements.txt
+
+python3 notebooks/dataview.py
 ```
 
-3. Abra `notebooks/dataview.ipynb`.
-4. Execute as celulas em ordem, de cima para baixo.
+No Windows PowerShell, ative o ambiente com:
 
-Tambem e possivel executar a versao `.py`:
-
-```bash
-cd notebooks
-python dataview.py
+```powershell
+.venv\Scripts\Activate.ps1
 ```
 
-Observacao: o projeto nao depende de pastas locais de bibliotecas. Para executar
-em outra maquina, use sempre `python3 -m pip install -r requirements.txt`.
+Também é possível abrir [`notebooks/dataview.ipynb`](notebooks/dataview.ipynb) no VS Code ou Jupyter e executar as células em ordem.
 
-## Ferramentas utilizadas
-
-- Python 3;
-- VS Code;
-- Jupyter Notebook;
-- Pandas, NumPy, Matplotlib e Seaborn;
-- Git e GitHub para versionamento.
-
-## Estrutura do projeto
+## Estrutura
 
 ```text
 dataview/
-|-- data/
-|   |-- raw/
-|   |-- processed/
-|   |   |-- v1_com_outliers/
-|   |   |-- v2_outliers_tratado/
-|   |-- final/
-|-- notebooks/
-|   |-- dataview.ipynb
-|   |-- dataview.py
-|-- outputs/
-|   |-- graficos/
-|   |-- metricas_por_mes.csv
-|   |-- segmentacao_clientes.csv
-|   |-- estatisticas_gerais.json
-|   |-- pipeline.log
-|-- scripts/
-|   |-- convert_percent_to_ipynb.py
-|-- README.md
-|-- requirements.txt
+├── data/
+│   ├── raw/                 # base sintética original
+│   ├── processed/           # versões após limpeza e tratamento
+│   └── final/               # dataset enriquecido
+├── notebooks/
+│   ├── dataview.ipynb       # exploração executável
+│   └── dataview.py          # pipeline em células Python
+├── outputs/
+│   ├── graficos/            # visualizações exportadas
+│   ├── metricas_por_mes.csv
+│   ├── segmentacao_clientes.csv
+│   └── estatisticas_gerais.json
+├── scripts/
+├── README.md
+└── requirements.txt
 ```
 
-## Conceitos aplicados
+## Decisões e limitações
 
-- Logica de programacao com Python;
-- Condicionais, repeticoes e funcoes com parametros e retorno;
-- Funcoes lambda e funcao de ordem superior;
-- Leitura e escrita de CSV e JSON;
-- Manipulacao de datas com `datetime` e `pandas`;
-- Limpeza de strings com expressoes regulares;
-- Pandas: DataFrames, filtros, `groupby`, `agg` e transformacoes;
-- NumPy: arrays, operacoes vetorizadas, broadcasting e estatisticas;
-- Deteccao e tratamento de outliers com IQR;
-- Matplotlib e Seaborn para visualizacoes, incluindo pairplot;
-- Logging simples para monitoramento do pipeline.
+- A base sintética torna a execução reproduzível e evita dependência de uma fonte externa, mas limita conclusões sobre um negócio real.
+- O método IQR foi adotado como regra simples e auditável; em dados reais, a remoção de extremos exigiria validação com especialistas do negócio.
+- As faixas Bronze, Prata e Ouro são regras demonstrativas e não foram otimizadas por valor econômico.
+- O projeto descreve associações; não procura estabelecer causalidade ou previsão.
 
-## Decisoes de implementacao
+## Artefatos
 
-O dataset foi gerado sinteticamente para garantir reprodutibilidade e evitar dependencia de download externo. A versao final escolhida foi a `v2_outliers_tratado`, pois ela mantem a limpeza geral da v1 e remove valores extremos detectados pelo metodo IQR.
+- [`data/final/vendas_final.csv`](data/final/vendas_final.csv): base final enriquecida.
+- [`outputs/metricas_por_mes.csv`](outputs/metricas_por_mes.csv): desempenho mensal.
+- [`outputs/segmentacao_clientes.csv`](outputs/segmentacao_clientes.csv): valor por cliente.
+- [`outputs/estatisticas_gerais.json`](outputs/estatisticas_gerais.json): indicadores consolidados.
+- [`outputs/pipeline.log`](outputs/pipeline.log): registro das etapas executadas.
 
-Como diferencial, o projeto registra as etapas principais em `outputs/pipeline.log`. Isso ajuda a identificar se cada fase foi executada corretamente e aproxima o notebook de um pipeline real de dados.
+## Demonstração
 
-## Graficos gerados
+[Assistir ao vídeo do projeto no Google Drive](https://drive.google.com/file/d/1Cbc98pl5Khbn9YBHrpvMRS4Zvq_bz6-L/view?usp=sharing)
 
-- Receita total por mes;
-- Top 5 produtos por receita;
-- Distribuicao de receita por regiao;
-- Clientes por segmento de gasto.
-- Pairplot das relacoes entre quantidade, preco unitario e receita total.
+## Próximos passos
 
-## Video de demonstracao
+- Adicionar testes automatizados para limpeza, outliers e agregações.
+- Publicar um dashboard interativo para exploração dos resultados.
+- Adotar um dataset real e documentar sua procedência.
+- Automatizar lint e testes com GitHub Actions.
 
-https://drive.google.com/file/d/1Cbc98pl5Khbn9YBHrpvMRS4Zvq_bz6-L/view?usp=sharing
+---
 
-## Repositorio
-
-https://github.com/Luizhprovin/dataview
+Desenvolvido por [Luiz Henrique Provin](https://github.com/Luizhprovin).
