@@ -1,5 +1,14 @@
 # DataView — Análise Exploratória de Vendas
 
+<p>
+  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=FFFFFF">
+  <img alt="pandas" src="https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=FFFFFF">
+  <img alt="NumPy" src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=FFFFFF">
+  <img alt="Matplotlib" src="https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge">
+  <img alt="Seaborn" src="https://img.shields.io/badge/Seaborn-4C72B0?style=for-the-badge">
+  <img alt="Jupyter" src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=FFFFFF">
+</p>
+
 Pipeline reproduzível em Python para gerar, limpar e analisar dados sintéticos de vendas de varejo. O projeto transforma uma base propositalmente imperfeita em métricas de negócio, segmentação de clientes e visualizações prontas para análise.
 
 > **Resultado em uma frase:** o pipeline processou os dados de ponta a ponta e identificou R$ 1,31 milhão em receita, forte assimetria no valor das vendas e dezembro como o mês de maior faturamento.
